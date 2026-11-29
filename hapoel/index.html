@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#e8edd8">
+<title>אליפות הפועל 9–10.12.26 | מועדון טניס שולחן מבואות החרמון</title>
+<link rel="icon" href="../img/logo_club.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#3d4617; --lime:#a8bb43; --lime-soft:#f0f3e2;
+  --sage:#e8edd8; --sage-line:#cfd8ab; --act:#5a6a2b; --act-2:#4e5d24; --on:#8d9c4f; --stripe:#bccb7d;
+  --cream:#f3f1e8; --white:#fff; --ink:#262b12; --muted:#6a6d58; --line:#e3e1d4; --warn:#8a5a12; --warn-bg:#fbf1dc;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --r:18px; --spring:cubic-bezier(.2,.9,.25,1);
+  color-scheme:only light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+a{color:var(--act)}
+.in{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.logos{background:var(--white);border-bottom:1px solid var(--line)}
+.logos .in{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:10px;padding-block:8px}
+.logos img{display:block;height:clamp(28px,6vw,50px);width:auto;object-fit:contain}
+.logos img.club{height:clamp(42px,8vw,70px)}
+.clubname{background:var(--white);text-align:center;font-weight:700;color:var(--olive);font-size:clamp(14px,2.2vw,18px);padding:2px 12px 10px}
+
+.band{position:relative;background:var(--olive);color:var(--white);padding-bottom:clamp(40px,6vw,64px);overflow:hidden}
+.band::before{content:"";position:absolute;inset-inline:0;bottom:clamp(10px,1.6vw,18px);height:clamp(22px,3vw,38px);background:var(--lime);clip-path:polygon(0 calc(100% - 7px),100% 0,100% 9px,0 100%)}
+.band::after{content:"";position:absolute;inset-inline:0;bottom:0;height:clamp(18px,2.6vw,32px);background:var(--cream);clip-path:polygon(0 100%,100% 100%,100% 0,0 calc(100% - 4px))}
+.band .in{position:relative;z-index:1;padding-block:clamp(22px,4vw,46px) 0;display:grid;gap:14px}
+.eyebrow{margin:0;color:#dfe8b0;font-weight:700;font-size:clamp(15px,2vw,19px)}
+h1{margin:0;font-size:clamp(36px,7.5vw,68px);line-height:1;letter-spacing:-.02em}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.keys span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.keys b{color:#dfe8b0}
+
+section{padding-block:clamp(18px,3vw,30px)}
+h2{margin:0 0 12px;font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.01em;color:var(--olive)}
+h3{margin:0;font-size:20px;line-height:1.2}
+.card{position:relative;background:var(--white);border-radius:var(--r);padding:16px 22px 16px 16px;box-shadow:0 2px 0 var(--line),0 12px 28px -18px rgba(38,43,18,.28)}
+.card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:7px;border-start-start-radius:var(--r);border-end-start-radius:var(--r);background:var(--stripe)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fact .k{font-size:14px;font-weight:500;color:var(--muted)}
+.fact .v{font-size:20px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.fact .s{font-size:15px;color:var(--muted);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--act);color:var(--white);text-decoration:none;font-weight:700;font-size:16px;border-radius:12px;min-height:44px;padding:8px 16px;transition:transform 110ms,background 160ms}
+.btn:hover{background:var(--act-2)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--lime-soft);color:var(--olive);border:1px solid var(--sage-line)}
+
+.alert{background:var(--warn-bg);border:1px solid #efd9a8;border-radius:14px;padding:12px 16px;color:#4a3608;font-size:16px}
+.alert b{color:var(--warn)}
+
+/* category picker */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pick button{font:inherit;font-weight:700;font-size:16px;color:var(--olive);background:var(--white);border:2px solid var(--sage-line);border-radius:12px;min-height:46px;padding:6px 14px;cursor:pointer;transition:transform 110ms,background 160ms,color 160ms,border-color 160ms}
+.pick button:hover{border-color:var(--on)}
+.pick button:active{transform:scale(.96)}
+.pick button[aria-pressed="true"]{background:var(--act);border-color:var(--act);color:var(--white)}
+#res{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.slot .day{grid-row:span 2;display:grid;place-items:center;text-align:center;background:var(--sage);border-radius:14px;padding:8px 12px;min-width:86px}
+.slot .day b{display:block;font-size:24px;line-height:1;color:var(--olive);font-variant-numeric:tabular-nums}
+.slot .day small{font-size:14px;color:var(--muted);font-weight:500}
+.slot .lvl{font-weight:700;font-size:19px}
+.slot .lvl small{font-weight:500;color:var(--muted);font-size:15px;margin-inline-start:6px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.slot .tm{font-variant-numeric:tabular-nums;font-size:16px}
+.slot .tm .arrive{display:inline-block;background:var(--lime);color:var(--olive);font-weight:700;border-radius:8px;padding:1px 8px;margin-inline-start:6px}
+.note{font-size:15px;color:var(--muted)}
+.enter{animation:enter 380ms var(--spring) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* timeline */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.steps>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--act);color:var(--white);font-weight:700;font-size:19px}
+.steps .card{padding-block:12px}
+.steps p{margin:4px 0 0}
+.steps ul{margin:6px 0 0;padding-inline-start:20px}
+.steps .when{font-size:14px;font-weight:700;color:var(--on)}
+
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.check li{display:flex;gap:10px;align-items:flex-start;background:var(--white);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--line)}
+.check li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--on);background:var(--lime-soft)}
+.check li.must::before{background:var(--lime);border-color:var(--act)}
+
+.rules{display:grid;gap:10px}
+.rules .card p{margin:4px 0 0;font-size:16px}
+
+details.full{background:var(--white);border-radius:var(--r);box-shadow:0 2px 0 var(--line);overflow:hidden}
+details.full summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:18px;color:var(--olive);display:flex;justify-content:space-between;align-items:center}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary::after{content:"+";font-size:24px;color:var(--on)}
+details.full[open] summary::after{content:"−"}
+.tbl{overflow-x:auto;padding:0 12px 14px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--sage);color:var(--olive);font-weight:700}
+tr.wu td{background:var(--lime-soft);font-weight:500}
+
+footer{margin-top:20px;background:var(--white)}
+footer .in{padding-block:22px;display:grid;gap:14px;text-align:center}
+footer .contact{font-size:18px;font-weight:700;color:var(--olive)}
+footer .contact a{font-variant-numeric:tabular-nums}
+footer .partners{display:flex;justify-content:center;align-items:center;gap:28px}
+footer .partners img{height:44px;width:auto}
+.land{display:block;width:100%;height:auto}
+@media (max-width:520px){.slot .day{min-width:74px}.keys span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logos"><div class="in">
+    <img width="320" height="130" src="../img/logo_matnas.png" alt="מתנ&quot;ס אזורי מבואות החרמון">
+    <img width="215" height="154" src="../img/logo_one.png" alt="כוחו של האחד">
+    <img class="club" width="391" height="400" src="../img/logo_club.png" alt="מועדון טניס שולחן מבואות החרמון ע&quot;ש רוני גלבוע">
+    <img width="375" height="130" src="../img/logo_council.png" alt="מועצה אזורית מבואות החרמון">
+  </div></div>
+  <div class="clubname">מועדון טניס שולחן מבואות החרמון ע"ש רוני גלבוע</div>
+</header>
+
+<div class="band"><div class="in">
+  <p class="eyebrow">איגוד טניס השולחן בישראל · תחרות דירוג</p>
+  <h1>אליפות הפועל</h1>
+  <div class="keys">
+    <span><b>רביעי–חמישי</b> <span class="ltr" style="all:unset;direction:ltr;unicode-bidi:isolate">9–10.12.26</span></span>
+    <span>אולם גולדה, פתח תקווה</span>
+    <span>חופשת חנוכה</span>
+  </div>
+</div></div>
+
+<main>
+<section><div class="in">
+  <div class="grid">
+    <div class="card fact">
+      <div class="k">מתי</div>
+      <div class="v">רביעי 9.12 וחמישי 10.12</div>
+      <div class="s">האולם פתוח לחימום מ-08:00, המשחקים מתחילים ב-09:00. כל קטגוריה משחקת ביום אחד בלבד.</div>
+    </div>
+    <div class="card fact">
+      <div class="k">איפה</div>
+      <div class="v">אולם הספורט גולדה</div>
+      <div class="s">רחוב ראשון לציון 8, פתח תקווה · 20 שולחנות</div>
+      <div class="btns">
+        <a class="btn" href="https://waze.com/ul?q=%D7%90%D7%95%D7%9C%D7%9D%20%D7%92%D7%95%D7%9C%D7%93%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F%208%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94&navigate=yes" target="_blank" rel="noopener">Waze</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F%208%20%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <div class="card fact">
+      <div class="k">הרשמה ותשלום</div>
+      <div class="v">דרך המועדון · 100 ₪</div>
+      <div class="s">שחר רושם את השחקנים באתר האיגוד. ההרשמה נסגרת ביום רביעי 2.12 ב-23:59, ואחרי זה אין ביטולים, שינויים או החזרים.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="when"><div class="in">
+  <h2>מתי אני משחק?</h2>
+  <div class="pick" id="pick" role="group" aria-label="בחירת קטגוריה"></div>
+  <div id="res" aria-live="polite"></div>
+</div></section>
+
+<section><div class="in">
+  <div class="alert"><b>לו"ז טנטטיבי.</b> השעות כאן מהלו"ז הראשוני של האיגוד. ההגרלות והשיבוץ הסופי לשולחנות ולשעות יפורסמו באתר האיגוד 48 שעות לפני התחרות (בערך ב-7.12), ונעביר לכם אותם מיד. אחרי הפרסום אין שינויים.</div>
+</div></section>
+
+<section><div class="in">
+  <h2>יום התחרות, צעד אחר צעד</h2>
+  <ol class="steps">
+    <li><div class="card">
+      <div class="when">יומיים לפני</div>
+      <h3>בודקים את השיבוץ</h3>
+      <p>האיגוד מחייב כל שחקן לבדוק בעצמו את הבית, השולחן והשעה שלו. נשלח לכם את הקישור, ושווה לעבור עליו גם בבוקר התחרות.</p>
+    </div></li>
+    <li><div class="card">
+      <div class="when">ערב לפני</div>
+      <h3>אורזים ומתכננים נסיעה</h3>
+      <p>הנסיעה מהגליל לפתח תקווה לוקחת בערך שעתיים וחצי עד שלוש שעות, תלוי בפקקים. תכננו מרווח, עדיף להגיע מוקדם מדי מאשר לרוץ ישר לשולחן. ארוחת ערב טובה ושינה מספיקה.</p>
+    </div></li>
+    <li><div class="card">
+      <div class="when">שעה לפני הסבב, לפחות</div>
+      <h3>מגיעים לאולם</h3>
+      <p>לסבב של 09:00 מגיעים עד 08:00, לסבב של 13:00 עד 12:00, וכך הלאה. מתייצבים אצל המאמן, מחליפים לבגדי משחק ובודקים בלוח את השולחן הראשון.</p>
+    </div></li>
+    <li><div class="card">
+      <div class="when">30–40 דקות לפני המשחק הראשון</div>
+      <h3>חימום מסודר</h3>
+      <ul>
+        <li><b>גוף (10 דק'):</b> ריצה קלה במקום, סיבובי כתפיים, ידיים, ירכיים וקרסוליים, מתיחות דינמיות, כמה זינוקים קצרים לצדדים.</li>
+        <li><b>שולחן (15–20 דק'):</b> פורהנד לפורהנד, בקהנד לבקהנד, תרגיל רגליים, טופספין על חיתוך, ובסוף הגשות וקבלות.</li>
+        <li><b>ראש:</b> 2–3 נקודות "אמיתיות" עם חבר, ומילה אחרונה עם המאמן על התכנית למשחק.</li>
+      </ul>
+      <p>האיגוד לא מחלק כדורים לחימום, לכן מביאים מהבית.</p>
+    </div></li>
+    <li><div class="card">
+      <div class="when">בין משחקים</div>
+      <h3>נשארים חמים ומרוכזים</h3>
+      <p>לובשים טרנינג, שותים בלגימות קטנות, אוכלים משהו קל (בננה, תמרים, כריך). לא יושבים קפואים שעה ואז נכנסים למשחק. עוקבים אחרי הלוח כדי לא לפספס קריאה לשולחן.</p>
+    </div></li>
+    <li><div class="card">
+      <div class="when">ליד השולחן</div>
+      <h3>טופס, לחיצת יד, תוצאה</h3>
+      <ul>
+        <li>טופס המשחק והעט נמצאים בלוח השיפוט. ממלאים במהלך המשחק ומחזירים למקום.</li>
+        <li>בסוף המשחק לוחצים יד ליריב ולמאמן שלו ומשאירים את הכדור על השולחן.</li>
+        <li><b>המנצח</b> מעביר את הטופס למזכירות להזנת התוצאה.</li>
+      </ul>
+    </div></li>
+    <li><div class="card">
+      <div class="when">בסוף הקטגוריה</div>
+      <h3>טקס פרסים</h3>
+      <p>הטקס מתקיים מיד בסיום כל קטגוריה. מי שלא נוכח בטקס לא מקבל את הפרס, אז לא עוזבים לפני שהקטגוריה נגמרה.</p>
+    </div></li>
+  </ol>
+</div></section>
+
+<section><div class="in">
+  <h2>מה להביא</h2>
+  <ul class="check">
+    <li class="must">מחבט עם ספוגים תקינים (ועדיף מחבט רזרבי)</li>
+    <li class="must">כדורים לחימום: Donic שלושה כוכבים (זה כדור התחרות)</li>
+    <li class="must">חולצת המועדון ומכנסיים קצרים</li>
+    <li class="must">נעלי אולם נקיות</li>
+    <li>טרנינג או סווטשירט לחימום ובין משחקים</li>
+    <li>מגבת וחולצה להחלפה</li>
+    <li>בקבוק מים גדול</li>
+    <li>אוכל ונשנושים ליום ארוך</li>
+    <li>שקית או תיק קטן למחבט ולכדורים</li>
+  </ul>
+</div></section>
+
+<section><div class="in">
+  <h2>איך זה עובד</h2>
+  <div class="rules">
+    <div class="card"><h3>שיטת המשחקים</h3><p>כל משחק הוא הטוב מ-5 מערכות. קודם שלב בתים של 3–4 שחקנים, ושניים מכל בית עולים לנוקאאוט. אין משחק על המקום השלישי. שולחנות Butterfly, כדור Donic שלושה כוכבים.</p></div>
+    <div class="card"><h3>קטגוריה ודרג</h3><p>כל שחקן נרשם רק לקטגוריית הגיל שלו. בקטגוריות גדולות (בנים 11, 13, 15, 19 ובוגרים) האיגוד מחלק לדרגים א', ב', ג' לפי הדירוג הארצי, ולכל דרג יש יום ושעה משלו. שחר יעדכן כל שחקן באיזה דרג שובץ.</p></div>
+    <div class="card"><h3>ההגרלה</h3><p>לפי הדירוג הארצי ביום התחרות, בשיטת "נחש". ככל האפשר שחקנים מאותו מועדון לא ייפגשו באותו בית.</p></div>
+    <div class="card"><h3>אם לא מגיעים</h3><p>שחקן שלא מתייצב למשחק מקבל הפסד טכני, יורדות לו נקודות דירוג ואין החזר כספי. פטור מהורדת נקודות רק בצו 8, אבל במשפחה או אשפוז. אם משהו משתנה, עדכנו את שחר מיד.</p></div>
+    <div class="card"><h3>רוח ספורטיבית</h3><p>כבוד ליריבים, לשופטים, לצוות ולציוד. התנהגות לא הולמת יכולה להוביל לאזהרה, כרטיס צהוב או הרחקה מהתחרות.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>להורים</h2>
+  <div class="card">
+    <p style="margin:0">התפקיד שלכם ביום הזה הוא להביא בזמן, לדאוג לאוכל ולשתייה, ולעודד. במהלך משחק ההכוונה המקצועית היא של המאמן, ושאלות על שיפוט עוברות דרך המאמן ולא ישירות לשופט. ילד שמרגיש שסומכים עליו משחק טוב יותר, גם כשהוא מפסיד.</p>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <details class="full">
+    <summary>הלו"ז המלא של שני הימים</summary>
+    <div class="tbl" id="full"></div>
+  </details>
+  <div class="btns" style="margin-top:14px">
+    <a class="btn" href="https://www.tttm.co.il/e/1167/%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA-%D7%94%D7%A4%D7%95%D7%A2%D7%9C-9/10.12.26" target="_blank" rel="noopener">עמוד התחרות באתר האיגוד</a>
+    <a class="btn ghost" href="https://katzr.net/e6fd74" target="_blank" rel="noopener">הלו"ז של האיגוד (PDF)</a>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="contact">שאלות? שחר גילעד · <a href="https://wa.me/972504999149" target="_blank" rel="noopener">050-4999149</a></div>
+    <div class="partners">
+      <img width="375" height="130" src="../img/logo_council.png" alt="מועצה אזורית מבואות החרמון">
+      <img width="320" height="130" src="../img/logo_matnas.png" alt="מתנ&quot;ס אזורי מבואות החרמון">
+    </div>
+  </div>
+  <img class="land" src="../img/land.png" width="1600" height="267" alt="">
+</footer>
+
+<script>
+const D1={d:"רביעי",n:"9.12"},D2={d:"חמישי",n:"10.12"};
+// [label, years, [[level, day, start, end, players, format]]]
+const CATS=[
+ ["בנים 9","2018 ומטה",[["",D1,"09:00","13:00",12,"בתים של 3–4, חצי גמר וגמר"]]],
+ ["בנות 9","2018 ומטה",[["",D1,"09:00","13:00",5,"בית גמר אחד"]]],
+ ["בנים 11","2016–2017",[["דרג א'",D1,"09:00","13:00",12,"בתים של 3, רבע גמר עד גמר"],["דרג ב'",D1,"09:00","13:00",24,"בתים של 3, רבע גמר עד גמר"]]],
+ ["בנים 13","2014–2015",[["דרג א'",D2,"09:00","13:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ב'",D2,"09:00","13:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ג'",D1,"13:00","17:00",24,"בתים של 3, שמינית גמר עד גמר"]]],
+ ["בנות 13","2014–2015",[["",D1,"13:00","17:00",9,"בתים של 3 ושלב נוקאאוט"]]],
+ ["בנים 15","2012–2013",[["דרג א'",D1,"17:00","21:00",30,"בתים של 3, מדורגים"],["דרג ב'",D1,"13:00","17:00",30,"בתים של 3, מדורגים"],["דרג ג'",D1,"09:00","13:00",30,"בתים של 3, מדורגים"]]],
+ ["בנות 15","2012–2013",[["",D1,"13:00","17:00",9,"בתים של 3 ושלב נוקאאוט"]]],
+ ["בנים 19","2008–2011",[["דרג א'",D2,"18:00","22:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ב'",D2,"18:00","22:00",24,"בתים של 3, שמינית גמר עד גמר"]]],
+ ["בנות 19","2008–2009",[["",D2,"09:00","13:00",12,"בתים של 3, רבע גמר עד גמר"]]],
+ ["בוגרים","2005 ומעלה",[["דרג א'",D2,"13:00","18:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ב'",D2,"13:00","18:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ג'",D1,"17:00","21:00",24,"בתים של 3, שמינית גמר עד גמר"],["דרג ד'",D1,"17:00","21:00",24,"בתים של 3, שמינית גמר עד גמר"]]],
+ ["נשים","2005 ומעלה",[["",D2,"09:00","13:00",12,"בתים של 3, רבע גמר עד גמר"]]],
+ ["סניורים","40+, 50–59, 60+",[["",D2,"13:00","18:00",24,"בתים לפי גיל ונוקאאוט"]]]
+];
+const early=t=>{const [h,m]=t.split(":").map(Number);return String(h-1).padStart(2,"0")+":"+String(m).padStart(2,"0")};
+const pick=document.getElementById("pick"),res=document.getElementById("res");
+function show(i){
+  [...pick.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const [name,yrs,rows]=CATS[i];
+  const multi=rows.length>1;
+  res.innerHTML=rows.map(([lvl,day,s,e,p,f])=>`
+    <div class="card slot enter">
+      <div class="day"><b>${day.n}</b><small>יום ${day.d}</small></div>
+      <div class="lvl">${name}${lvl?" · "+lvl:""}<small>${yrs}</small></div>
+      <div class="tm"><span class="ltr">${s}–${e}</span> <span class="arrive">להגיע עד ${early(s)}</span><div class="note">${f} · ${p} שחקנים</div></div>
+    </div>`).join("")+(multi?`<p class="note" style="margin:2px 4px 0">הדרג נקבע לפי הדירוג הארצי. שחר יעדכן כל שחקן באיזה דרג שובץ.</p>`:"")
+    +(name==="סניורים"?`<p class="note" style="margin:2px 4px 0">הקטגוריה לפי מה שמופיע בכרטיס השחקן.</p>`:"");
+}
+CATS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.textContent=c[0];b.setAttribute("aria-pressed","false");b.onclick=()=>show(i);pick.appendChild(b)});
+show(0);
+
+// full schedule table
+const FULL=[
+ [D1,[["08:00–09:00","חימום חופשי","",""],["09:00–13:00","בנים 9","12",""],["09:00–13:00","בנות 9","5",""],["09:00–13:00","בנים 15 ג'","30",""],["09:00–13:00","בנים 11 א'","12",""],["09:00–13:00","בנים 11 ב'","24",""],["13:00–17:00","בנות 13","9",""],["13:00–17:00","בנות 15","9",""],["13:00–17:00","בנים 13 ג'","24",""],["13:00–17:00","בנים 15 ב'","30",""],["17:00–21:00","בוגרים ג'","24",""],["17:00–21:00","בנים 15 א'","30",""],["17:00–21:00","בוגרים ד'","24",""]]],
+ [D2,[["08:00–09:00","חימום חופשי","",""],["09:00–13:00","בנים 13 ב'","24",""],["09:00–13:00","נשים","12",""],["09:00–13:00","בנות 19","12",""],["09:00–13:00","בנים 13 א'","24",""],["13:00–18:00","בוגרים ב'","24",""],["13:00–18:00","בוגרים א'","24",""],["13:00–18:00","סניורים 40+, 50–59, 60+","24",""],["18:00–22:00","בנים 19 א'","24",""],["18:00–22:00","בנים 19 ב'","24",""]]]
+];
+document.getElementById("full").innerHTML=FULL.map(([d,rows])=>`
+  <table><thead><tr><th colspan="3">יום ${d.d} ${d.n}.26</th></tr><tr><th>שעות</th><th>קטגוריה</th><th>שחקנים</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r[2]?"":"wu"}"><td><span class="ltr">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]||"–"}</td></tr>`).join("")}
+  </tbody></table>`).join('<div style="height:14px"></div>');
+</script>
+</body>
+</html>

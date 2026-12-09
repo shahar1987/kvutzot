@@ -31,10 +31,10 @@ const ld = {
     "@type": "Offer",
     name: `${g.name}, ${HALLS[g.hall]}`,
     description: `ימי ${dayText(g)}, ${g.hours}. מאמן: ${g.coach}. ${g.price.join("; ")}.`,
-    price: Math.min(...g.price.map((p) => parseInt(p, 10))), priceCurrency: "ILS",
+    // groups without a listed price (e.g. subsidized students) get no price field
+    ...(g.price.some((p) => parseInt(p, 10) > 0) && { price: Math.min(...g.price.map((p) => parseInt(p, 10)).filter((n) => n > 0)), priceCurrency: "ILS" }),
   })),
 };
-assert(ld.makesOffer.every((o) => o.price > 0), "price must start with a number");
 
 const put = (name, body) => {
   const re = new RegExp(`(<!--${name}-->)[\\s\\S]*?(<!--/${name}-->)`);

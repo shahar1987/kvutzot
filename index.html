@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-42AEis5xlZAryP2wkdAr/hSKAkUPlQGg+Vy0tTjlCc0=' 'sha256-d+FKklCUCONW6cehbhWYyhsgA0wa4aVUpsPpuDaHnfk=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src data:; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-42AEis5xlZAryP2wkdAr/hSKAkUPlQGg+Vy0tTjlCc0=' 'sha256-E32STIzs+dMtONEXDMKZtpOioCdTus9usG6gv2zT0Rs=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src data:; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
@@ -228,7 +228,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
         <p>גם מי שמתחילים עכשיו או חוזרים למשחק מוזמנים להכיר את קבוצת הבוגרים. אימוני ערב לפי לוח הקבוצות; מומלץ לוודא שעות וזמינות לפני ההגעה, במיוחד בימי ליגה.</p>
         <p><strong>אימון ניסיון חינם.</strong> לתיאום ולפרטים על הקבוצה, דברו עם שחר.</p>
         <div class="contact-actions">
-          <a class="go" href="https://wa.me/972504999149?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%97%D7%A8%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%93%D7%A3%20%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F." target="_blank" rel="noopener noreferrer">תיאום בוואטסאפ</a>
+          <a class="go" href="https://wa.me/972504999149?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20%D7%91%D7%98%D7%A0%D7%99%D7%A1%20%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%91%D7%A8%D7%9E%D7%AA%20%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D" target="_blank" rel="noopener noreferrer">תיאום בוואטסאפ</a>
           <a class="go" href="tel:+972504999149">חיוג לשחר <bdi>050-4999149</bdi></a>
         </div>
       </section>
@@ -478,7 +478,12 @@ if(consent==="yes") startAnalytics();
 addEventListener("click",(e)=>{
   if(consent!=="yes" || !analyticsStarted) return;
   const a=e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');
-  if(a) gtag("event",a.protocol==="tel:"?"click_phone":"click_whatsapp",{send_to:GA_ID});
+  if(!a) return;
+  const event=a.protocol==="tel:"?"click_phone":"click_whatsapp";
+  gtag("event",event,{send_to:GA_ID});
+  // A second, location-only counter for the explicit public Ramat Korazim card.
+  // It is a subset of the sitewide count, not an additional lead or group identifier.
+  if(a.closest("#ramat-korazim .contact-actions")) gtag("event",event+"_korazim",{send_to:GA_ID});
 });
 addEventListener("resize", placeThumb);
 document.documentElement.dir = "rtl"; document.documentElement.lang = "he";

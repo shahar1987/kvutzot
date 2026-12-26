@@ -24,6 +24,21 @@ const venues = {
   korazim: ["ramat-korazim", "חוג טניס שולחן ברמת כורזים", "באולם הספורט של בית הספר ברמת כורזים דניאל מאמן ילדים מתחילים אחר הצהריים ובוגרים בערב. גם מי שחוזרים לשחק אחרי הפסקה מוזמנים לתאם אימון. בימי ליגה כדאי לוודא את השעה לפני היציאה."],
   dafna: ["dafna", "טניס שולחן בדפנה למבוגרים ולסטודנטים", "מחפשים אימון אחרי הלימודים או העבודה? דור מאמן את קבוצת הערב בקיבוץ דפנה. לסטודנטים יש מחיר מסובסד. לבירור התעריף ולתיאום אימון ניסיון חינם פנו לשחר."],
 };
+const schoolMap = "https://www.waze.com/he/live-map/directions/%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%A8%D7%9E%D7%AA-%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%A8%D7%9E%D7%AA-%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%9C%D7%98?to=place.w.23265609.232983774.102439";
+const localVenues = {
+  korazim: {
+    name: "אולם הספורט של בית הספר רמת כורזים",
+    directions: "ב־Waze בית הספר מופיע באזור אליפלט. הקישור מוביל לבית הספר. לפני ההגעה הראשונה בקשו משחר את הכניסה המתאימה לאולם.",
+    map: schoolMap, mapText: "ניווט לבית הספר ב־Waze",
+  },
+  dafna: {
+    name: "אולם הספורט בקיבוץ דפנה",
+    directions: "לתיאום הגעה ראשונה בקשו משחר את נקודת המפגש והנחיות הכניסה לאולם בקיבוץ.",
+    map: "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("שלום שחר, אפשר לקבל מיקום והנחיות הגעה לאולם הספורט בקיבוץ דפנה?"),
+    mapText: "בקשת מיקום האולם בוואטסאפ",
+  },
+};
+const hallOrder = [...Object.keys(localVenues), ...Object.keys(HALLS).filter(id => !localVenues[id])];
 const social = {"פייסבוק":"https://www.facebook.com/TTCMH/", "אינסטגרם":"https://www.instagram.com/ttcmhr/"};
 const pathFor = id => venues[id][0] + ".html";
 const mapUrl = "https://maps.google.com/maps?cid=17129206314363809555";
@@ -110,7 +125,9 @@ const link = p => `<a href="${p.file}">${p.title}</a>`;
 put("club", articles.map(link).join(" "));
 put("week", week);
 put("guides", guideLinks);
-put("venues", Object.entries(HALLS).map(([id,name]) => {
+put("quick", hallOrder.map(id => `<a href="${pathFor(id)}">${HALLS[id]}</a>`).join(" "));
+put("venues", hallOrder.map(id => {
+  const name = HALLS[id];
   const list = GROUPS.filter(g => g.hall === id).map(g =>
     `<span>${g.name} · ${dayText(g)}</span>`).join("");
   return `<a href="${pathFor(id)}"><strong>טניס שולחן ב${name}</strong>${list}</a>`;
@@ -137,12 +154,12 @@ const snippets = {
 const venueInfo = {
   shear: `<p><a href="${mapUrl}">ניווט לאולם דורית בשאר ישוב במפות Google</a></p>`,
   korazim: `<h2>לאיזה אימון להגיע ברמת כורזים?</h2>
-<p>ילדים שמגלים את המשחק לראשונה יכולים להתנסות בקבוצת המתחילים. למבוגרים שמכירים פינג פונג מהבית ורוצים לחזור לשחק בקבוצה יש אימון ערב באותו אולם. ציינו בפנייה לשחר לאיזו קבוצה תרצו להגיע כדי לקבל את נקודת הכניסה לבית הספר.</p>
+<p>ילדים שמגלים את המשחק לראשונה יכולים להתנסות בקבוצת המתחילים. למבוגרים שמכירים פינג פונג מהבית ורוצים לחזור לשחק בקבוצה יש אימון ערב באותו אולם. הורים שרוצים להתאמן בעצמם יכולים להשוות את שעות שתי הקבוצות ולבדוק אם אימון הערב מתאים להם.</p>
 <figure style="margin:18px 0"><img loading="lazy" style="width:100%;border-radius:16px" src="img/g_korazim_hall.webp" alt="שולחנות המשחק באולם הספורט של בית הספר ברמת כורזים"><figcaption>אולם האימונים ברמת כורזים</figcaption></figure>
 <h2>מה כדאי לברר לפני שקונים מחבט?</h2>
 <p>שאלו אם אפשר להתנסות במחבט באימון הראשון. אחרי שתנסו להחזיר כדור קצר וארוך, בקשו מדניאל לעזור לכם לבחור מחבט שנוח להחזיק ושמאפשר לשלוט בעוצמת החבטה.</p>`,
   dafna: `<h2>אימון פינג פונג אחרי הלימודים בקיבוץ דפנה</h2>
-<p>מגיעים מקריית שמונה או מתל חי? האימון מתקיים בקיבוץ דפנה. לפני שיוצאים, בקשו משחר את מיקום האולם ובדקו איך חוזרים הביתה בסיום האימון. אם שעת הסיום מאוחרת לכם, אפשר להשוות עם <a href="ramat-korazim.html">קבוצת הערב ברמת כורזים</a>.</p>
+<p>מגיעים מקריית שמונה או מתל חי? האימון מתקיים בקיבוץ דפנה. בדקו איך חוזרים הביתה בסיום האימון. אם שעת הסיום מאוחרת לכם, אפשר להשוות עם <a href="ramat-korazim.html">קבוצת הערב ברמת כורזים</a>.</p>
 <h2>איך מבררים את המחיר לסטודנטים?</h2>
 <p>ציינו בפנייה שאתם סטודנטים ובקשו את המחיר לאחר הסבסוד, את תנאי הזכאות ואת פרטי ההרשמה במתנ״ס.</p>
 <h2>אפשר להצטרף גם בלי להיות סטודנט?</h2>
@@ -151,7 +168,7 @@ const venueInfo = {
 const pages = Object.entries(HALLS).map(([id,name]) => {
   const [,title,intro] = venues[id];
   return {
-    file: pathFor(id), title, intro,
+    file: pathFor(id), title, intro, local: localVenues[id],
     request: "אימון ניסיון בטניס שולחן ב" + name,
     groups: GROUPS.filter(g => g.hall === id),
     advice: venueInfo[id],
@@ -161,7 +178,7 @@ for (const [who,guide] of Object.entries(guides)) {
   pages.push({ ...guide, groups: GROUPS.filter(g => g.who === who), compare: true });
 }
 pages.push(...articles);
-for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="",memorial} of pages) {
+for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="",memorial,local} of pages) {
   const description = snippets[file] ?? (body ? intro : title + " במועדון מבואות החרמון. " + (compare ? "השוו שעות, מחירים ומאמנים ובחרו קבוצה לאימון ניסיון חינם." : "ימי אימון, שעות ומחירים. תאמו אימון ניסיון חינם עם שחר."));
   const label = file === "camps.html" ? "לבירור על המחנה בוואטסאפ" : "לתיאום אימון ניסיון חינם בוואטסאפ";
   const canonical = url + file;
@@ -172,11 +189,30 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
     itemListElement: [ [url, "כל הקבוצות"], [canonical, title] ].map(([item,name],i) =>
       ({ "@type":"ListItem", position:i+1, name, item })),
   };
+  if (local) {
+    const place = { "@type": "Place", name: local.name, url: canonical };
+    // Describe the training service without claiming a separate business address.
+    crumbs.isPartOf = {
+      "@type":"WebPage", "@id":canonical, name:title, description,
+      mainEntity: {
+        "@type":"Service", name:title, serviceType:"אימוני טניס שולחן",
+        provider:{"@type":"SportsClub","@id":ld["@id"],name:ld.name,url,telephone:ld.telephone},
+        availableChannel:{"@type":"ServiceChannel",serviceLocation:place,serviceUrl:canonical},
+        offers:groups.map(g => ld.makesOffer[GROUPS.indexOf(g)]),
+      },
+    };
+  }
+  const signup = g => {
+    if (!local) return "";
+    const audience = g.who === "kids" ? "ילדים מתחילים" : g.name;
+    const text = `שלום שחר, אשמח לתאם אימון ניסיון חינם לקבוצת ${audience} ב${HALLS[g.hall]} עם ${g.coach}. אפשר לקבל גם את מיקום הכניסה לאולם?`;
+    return `<a class="cta trial" href="https://wa.me/${PHONE}?text=${encodeURIComponent(text)}">אימון ניסיון חינם · ${audience}</a>`;
+  };
   const cards = groups.map(g => `
     <article>
       <h2>${compare ? `<a href="${pathFor(g.hall)}">${HALLS[g.hall]}</a>` : g.name} · המאמן ${g.coach}</h2>
       <strong>${dayText(g)} · <bdi dir="ltr">${g.hours}</bdi></strong>
-      <p>${g.price.join(" · ")}</p>
+      <p>${g.price.join(" · ")}</p>${signup(g)}
     </article>`).join("");
   assert(cards || body);
   writeFileSync(new URL(file, import.meta.url), `<!doctype html>
@@ -187,7 +223,7 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | מבואות החרמון</title>
+<title>${title}${local === localVenues.korazim ? " לילדים ולבוגרים" : ""} | מבואות החרמון</title>
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="icon.png">
 <meta name="description" content="${description}">
@@ -197,7 +233,7 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
 <script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 <meta property="og:title" content="${title} | מבואות החרמון">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${url}${memorial ? "img/logo_one.png" : "og.jpg"}">
+<meta property="og:image" content="${url}${memorial ? "img/logo_one.png" : local === localVenues.korazim ? "img/g_korazim_hall.webp" : "og.jpg"}">
 <meta property="og:type" content="website">
 <style>
 body{margin:auto;max-width:680px;padding:24px 18px;background:#f3f1e8;color:#262b12;font:18px/1.55 system-ui,Arial,sans-serif}
@@ -217,7 +253,12 @@ main>h2{margin-top:28px}
 .memory h2{font-size:23px}
 .memory main>p{margin:12px 0}
 .memory .mark{display:block;width:132px;margin:26px auto 8px}
-.memory .lead{font-size:20px;border-inline-start:3px solid #a8bb43;padding-inline-start:16px}
+.memory .lead{font-size:20px;border-inline-start:3px solid #a8bb43;padding-inline-start:16px}${local ? `\n.trial{display:inline-block;margin-top:14px;font-size:16px}
+.arrival{border-block:1px solid #cfd8ab;padding:18px 0}
+.arrival p{margin:8px 0}
+.arrival nav{margin:10px 0 0}
+.arrival a{font-weight:600}
+article .cta:hover{background:#536029}` : ""}
 </style>
 </head>
 <body class="${memorial ? "memory" : "club"}">
@@ -229,7 +270,13 @@ ${memorial ? '<img class="mark" src="img/logo_one.png" alt="כוחו של האח
 <p class="lead">${intro}</p>${file === "ping-pong-kids.html" ? '\n<p><a href="#research">מה המחקרים אומרים על טניס שולחן לילדים?</a></p>' : ""}
 ${cards}
 ${body}
-${memorial ? "" : `<nav aria-label="תיאום עם שחר">
+${memorial ? "" : local ? `<section class="arrival">
+<h2>איך מגיעים? ${local.name}</h2>
+<p>${local.directions}</p>
+<nav aria-label="הגעה ותיאום"><a href="${local.map}">${local.mapText}</a>
+<a href="tel:+${PHONE}">שחר · <bdi dir="ltr">050-4999149</bdi></a></nav>
+<p>לתיאום אימון ניסיון לחצו על הקבוצה הרצויה ושלחו את ההודעה בוואטסאפ. ההרשמה והתשלום דרך המתנ״ס.</p>
+</section>` : `<nav aria-label="תיאום עם שחר">
 <a class="cta" href="https://wa.me/${PHONE}?text=${message}">${label}</a>
 <a href="tel:+${PHONE}">שחר · <bdi dir="ltr">050-4999149</bdi></a>
 </nav>

@@ -58,6 +58,9 @@ body{background:var(--cream);color:var(--ink);font-family:var(--font);font-size:
   background:var(--cream);clip-path:polygon(0 100%,100% 100%,100% 0,0 calc(100% - 4px))}
 .band::before{content:"";position:absolute;inset-inline:0;bottom:clamp(8px,1.4vw,16px);height:clamp(22px,3vw,40px);background:var(--stripe);
   clip-path:polygon(0 calc(100% - 7px),100% 0,100% 9px,0 100%)}
+.hall-nav{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.hall-nav a{color:var(--olive);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding-block:7px}
+.hall-nav a:first-child{font-weight:800}
 .band .in{position:relative;z-index:1;display:grid;gap:clamp(10px,1.8vw,20px);padding-block:clamp(16px,3.5vw,44px) 0}
 .eyebrow{color:#6b7b2a;font-weight:700;font-size:clamp(16px,2.2vw,22px);margin:0}
 h1{margin:0;font-weight:700;font-size:clamp(30px,6vw,64px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
@@ -219,6 +222,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
   <div class="in">
     <p class="eyebrow">אימון ניסיון חינם, בכל מועד</p>
     <h1>טניס שולחן בגליל העליון</h1>
+    <nav class="hall-nav" aria-label="מעבר ישיר לאולם"><!--quick--><a href="ramat-korazim.html">רמת כורזים</a> <a href="dafna.html">דפנה</a> <a href="shear-yashuv.html">שאר ישוב</a><!--/quick--></nav>
     <p class="eyebrow">מועדון מבואות החרמון · בחרו קבוצה</p>
     <div class="who" id="who" role="group" aria-label="למי האימון"></div>
   </div>
@@ -232,9 +236,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
       <section class="card venue-focus guide">
         <h2>מחפשים חוג טניס שולחן בצפון?</h2>
         <p>בשלושת האולמות שלנו בגליל העליון אפשר לתאם אימון ניסיון חינם. בחרו אולם לשעות המלאות ולמחירים.</p>
-        <nav class="hall-list" aria-label="עמודי האולמות"><!--venues--><a href="shear-yashuv.html"><strong>טניס שולחן בשאר ישוב</strong><span>מתחילים · ראשון וחמישי</span><span>מתקדמים · ראשון, שני, חמישי</span><span>מנצחי פרקינסון · ראשון</span></a>
-<a href="ramat-korazim.html"><strong>טניס שולחן ברמת כורזים</strong><span>מתחילים · שני ורביעי</span><span>בוגרים · שני ורביעי</span></a>
-<a href="dafna.html"><strong>טניס שולחן בדפנה</strong><span>בוגרים וסטודנטים · שני וחמישי</span></a><!--/venues--></nav>
+        <nav class="hall-list" aria-label="עמודי האולמות"><!--venues--><a href="ramat-korazim.html"><strong>טניס שולחן ברמת כורזים</strong><span>מתחילים · שני ורביעי</span><span>בוגרים · שני ורביעי</span></a>
+<a href="dafna.html"><strong>טניס שולחן בדפנה</strong><span>בוגרים וסטודנטים · שני וחמישי</span></a>
+<a href="shear-yashuv.html"><strong>טניס שולחן בשאר ישוב</strong><span>מתחילים · ראשון וחמישי</span><span>מתקדמים · ראשון, שני, חמישי</span><span>מנצחי פרקינסון · ראשון</span></a><!--/venues--></nav>
         <h3>השוואת קבוצות לפי ימים ומחירים</h3>
         <nav aria-label="השוואת קבוצות"><!--guides--><a href="ping-pong-kids.html">חוג פינג פונג לילדים בגליל העליון</a> <a href="table-tennis-adults.html">טניס שולחן למבוגרים ולסטודנטים בגליל העליון</a><!--/guides--></nav>
         <a href="ping-pong-kids.html#research">טניס שולחן לילדים · מה מצאו החוקרים על תנועה וקשב?</a>
@@ -242,7 +246,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
       </section>
       <section class="card venue-focus" id="ramat-korazim" aria-labelledby="korazim-title">
         <h2 id="korazim-title">חוג טניס שולחן ברמת כורזים</h2>
-        <p>באולם הספורט של בית הספר ברמת כורזים נפגשים ילדים ומבוגרים לאימוני טניס שולחן (פינג פונג) במועדון מבואות החרמון ע״ש רוני גלבוע.</p>
+        <p>באולם הספורט של בית הספר רמת כורזים באזור אליפלט נפגשים ילדים ומבוגרים לאימוני טניס שולחן (פינג פונג) במועדון מבואות החרמון ע״ש רוני גלבוע.</p>
         <h3>ילדים ומתחילים</h3>
         <p>לומדים את יסודות המשחק, שליטה בכדור וקואורדינציה, בקצב אישי ובאווירה קבוצתית. לפרטים נוספים ראו את <a href="ramat-korazim.html">לוח האימונים ברמת כורזים</a>.</p>
         <h3>קבוצת הבוגרים</h3>

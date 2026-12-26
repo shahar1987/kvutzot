@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#e8edd8">
-<meta name="description" content="טניס שולחן (פינג פונג) לילדים ולבוגרים ברמת כורזים, שאר ישוב ודפנה. מועדון מבואות החרמון ע״ש רוני גלבוע. קבוצות לפי רמה ואימון ניסיון חינם; פרטים ולוח אימונים.">
+<meta name="description" content="מחפשים חוג טניס שולחן בצפון? השוו ימים, מחירים ומאמנים בשאר ישוב, ברמת כורזים ובקיבוץ דפנה. קבוצות לילדים, לנוער ולמבוגרים ואימון ניסיון חינם במבואות החרמון.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shahar1987.github.io/kvutzot/">
 <meta property="og:title" content="טניס שולחן במבואות החרמון | בואו להכיר את הקבוצות">
@@ -21,7 +21,7 @@
 <link rel="icon" href="img/logo_club.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px)}</style>
-<title>חוג טניס שולחן בגליל העליון | שאר ישוב, רמת כורזים ודפנה</title>
+<title>טניס שולחן בגליל העליון | חוגי פינג פונג במבואות החרמון</title>
 <link rel="canonical" href="https://shahar1987.github.io/kvutzot/">
 <!--ld--><script type="application/ld+json">{"@id":"https://shahar1987.github.io/kvutzot/#club","sameAs":["https://www.facebook.com/TTCMH/","https://www.instagram.com/ttcmhr/"],"@context":"https://schema.org","@type":"SportsClub","name":"מועדון טניס שולחן מבואות החרמון ע\"ש רוני גלבוע","description":"חוגי טניס שולחן לילדים, לבוגרים ולמתמודדים עם פרקינסון בגליל העליון. אימון ניסיון חינם.","url":"https://shahar1987.github.io/kvutzot/","telephone":"+972504999149","image":"https://shahar1987.github.io/kvutzot/og.jpg","logo":"https://shahar1987.github.io/kvutzot/img/logo_club.png","sport":"טניס שולחן","areaServed":"הגליל העליון","address":{"@type":"PostalAddress","addressRegion":"הגליל העליון","addressCountry":"IL"},"location":[{"@type":"Place","name":"אולם דורית, שאר ישוב","url":"https://shahar1987.github.io/kvutzot/shear-yashuv.html","hasMap":"https://maps.google.com/maps?cid=17129206314363809555"},{"@type":"Place","name":"רמת כורזים","url":"https://shahar1987.github.io/kvutzot/ramat-korazim.html"},{"@type":"Place","name":"דפנה","url":"https://shahar1987.github.io/kvutzot/dafna.html"}],"makesOffer":[{"@type":"Offer","name":"מתחילים, שאר ישוב","description":"ימי ראשון וחמישי, 16:30-17:30. מאמן: טאו. 190 ₪ לחודש, פעם בשבוע; 290 ₪ לחודש, פעמיים.","price":190,"priceCurrency":"ILS"},{"@type":"Offer","name":"מתחילים, רמת כורזים","description":"ימי שני ורביעי, 16:30-18:00. מאמן: דניאל. 190 ₪ לחודש, פעם בשבוע; 290 ₪ לחודש, פעמיים.","price":190,"priceCurrency":"ILS"},{"@type":"Offer","name":"מתקדמים, שאר ישוב","description":"ימי ראשון, שני, חמישי, 17:30-19:00. מאמן: שחר. 290 ₪ לחודש, פעמיים בשבוע; 390 ₪ לחודש, שלוש פעמים.","price":290,"priceCurrency":"ILS"},{"@type":"Offer","name":"בוגרים, רמת כורזים","description":"ימי שני ורביעי, 18:00-20:00. מאמן: דניאל. 190 ₪ לחודש, פעם בשבוע; 290 ₪ לחודש, פעמיים.","price":190,"priceCurrency":"ILS"},{"@type":"Offer","name":"בוגרים וסטודנטים, דפנה","description":"ימי שני וחמישי, 19:30-21:00. מאמן: דור. מחיר מסובסד לסטודנטים."},{"@type":"Offer","name":"מנצחי פרקינסון, שאר ישוב","description":"ימי ראשון, 09:00-10:00. מאמן: שחר. 100 ₪ לחודש.","price":100,"priceCurrency":"ILS"}]}</script><!--/ld-->
 
@@ -76,6 +76,12 @@ main .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:
 .venue-focus{margin-top:20px;scroll-margin-top:12px}
 .guide a{color:var(--olive);text-decoration:underline;text-underline-offset:3px}
 .guide nav{display:flex;flex-wrap:wrap;gap:10px 18px}
+.guide nav.hall-list{display:grid;gap:8px}
+.hall-list a{display:grid;gap:4px;padding:12px;border-radius:12px;background:var(--lime-soft)}
+.guide .hall-list a{text-decoration:none}
+.hall-list strong{text-decoration:underline;text-underline-offset:3px}
+.hall-list span{font-size:16px;line-height:1.45}
+.hall-list a:hover{background:var(--sage)}
 .guide summary{cursor:pointer;font-weight:700;padding:8px 0}
 .guide details{border-top:1px solid var(--sage-line)}
 .venue-focus p{margin:0}
@@ -212,8 +218,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
 <section class="band">
   <div class="in">
     <p class="eyebrow">אימון ניסיון חינם, בכל מועד</p>
-    <h1>טניס שולחן במבואות החרמון</h1>
-    <p class="eyebrow">איזו קבוצה מתאימה לי?</p>
+    <h1>טניס שולחן בגליל העליון</h1>
+    <p class="eyebrow">מועדון מבואות החרמון · בחרו קבוצה</p>
     <div class="who" id="who" role="group" aria-label="למי האימון"></div>
   </div>
 </section>
@@ -224,18 +230,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
       <div class="where" id="where" role="group" aria-label="אולם"><span class="thumb" id="thumb"></span></div>
       <div class="results" id="results" aria-live="polite"></div>
       <section class="card venue-focus guide">
-        <h2>איפה משחקים טניס שולחן בגליל העליון?</h2>
-        <p>בחרו אולם כדי לראות מי מאמן, מתי נפגשים וכמה עולה החוג.</p>
-        <nav aria-label="עמודי האולמות"><!--venues--><a href="shear-yashuv.html">שאר ישוב</a> <a href="ramat-korazim.html">רמת כורזים</a> <a href="dafna.html">דפנה</a><!--/venues--></nav>
+        <h2>מחפשים חוג טניס שולחן בצפון?</h2>
+        <p>בשלושת האולמות שלנו בגליל העליון אפשר לתאם אימון ניסיון חינם. בחרו אולם לשעות המלאות ולמחירים.</p>
+        <nav class="hall-list" aria-label="עמודי האולמות"><!--venues--><a href="shear-yashuv.html"><strong>טניס שולחן בשאר ישוב</strong><span>מתחילים · ראשון וחמישי</span><span>מתקדמים · ראשון, שני, חמישי</span><span>מנצחי פרקינסון · ראשון</span></a>
+<a href="ramat-korazim.html"><strong>טניס שולחן ברמת כורזים</strong><span>מתחילים · שני ורביעי</span><span>בוגרים · שני ורביעי</span></a>
+<a href="dafna.html"><strong>טניס שולחן בדפנה</strong><span>בוגרים וסטודנטים · שני וחמישי</span></a><!--/venues--></nav>
         <h3>השוואת קבוצות לפי ימים ומחירים</h3>
         <nav aria-label="השוואת קבוצות"><!--guides--><a href="ping-pong-kids.html">חוג פינג פונג לילדים בגליל העליון</a> <a href="table-tennis-adults.html">טניס שולחן למבוגרים ולסטודנטים בגליל העליון</a><!--/guides--></nav>
+        <a href="ping-pong-kids.html#research">טניס שולחן לילדים · מה מצאו החוקרים על תנועה וקשב?</a>
         <a href="https://maps.google.com/maps?cid=17129206314363809555">ניווט לאולם דורית בשאר ישוב</a>
       </section>
       <section class="card venue-focus" id="ramat-korazim" aria-labelledby="korazim-title">
         <h2 id="korazim-title">חוג טניס שולחן ברמת כורזים</h2>
         <p>באולם הספורט של בית הספר ברמת כורזים נפגשים ילדים ומבוגרים לאימוני טניס שולחן (פינג פונג) במועדון מבואות החרמון ע״ש רוני גלבוע.</p>
         <h3>ילדים ומתחילים</h3>
-        <p>לומדים את יסודות המשחק, שליטה בכדור וקואורדינציה, בקצב אישי ובאווירה קבוצתית. בשגרה: שני ורביעי, 16:30–18:00.</p>
+        <p>לומדים את יסודות המשחק, שליטה בכדור וקואורדינציה, בקצב אישי ובאווירה קבוצתית. לפרטים נוספים ראו את <a href="ramat-korazim.html">לוח האימונים ברמת כורזים</a>.</p>
         <h3>קבוצת הבוגרים</h3>
         <p>דניאל מאמן את שתי הקבוצות ברמת כורזים. גם מי שמתחילים עכשיו או חוזרים למשחק מוזמנים להכיר את קבוצת הבוגרים. אימוני ערב לפי לוח הקבוצות; מומלץ לוודא שעות וזמינות לפני ההגעה, במיוחד בימי ליגה.</p>
         <p><strong>אימון ניסיון חינם.</strong> לתיאום ולפרטים על הקבוצה, דברו עם שחר.</p>
@@ -248,6 +257,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:
     <aside class="side">
       <section class="card venue-focus guide">
         <h2>לפני האימון הראשון</h2>
+        <details><summary>מה ההבדל בין פינג פונג לטניס שולחן?</summary>
+          <p>פינג פונג הוא הכינוי הנפוץ לטניס שולחן. באימון לומדים איך לכוון את הכדור, להגיש ולהחזיר כדור עם סיבוב. אם שיחקתם עד היום עם חברים, אפשר להתחיל ב<a href="table-tennis-adults.html">אימון ערב למבוגרים</a> או לבחור <a href="ping-pong-kids.html">חוג לילדים</a>.</p></details>
         <details><summary>הילדים מעולם לא שיחקו פינג פונג. איפה מתחילים?</summary>
           <p>בשאר ישוב וברמת כורזים יש קבוצות מתחילים. אפשר לתאם אימון ניסיון חינם ולבדוק איזו קבוצה מתאימה לילד או לילדה.</p></details>
         <details><summary>איפה אפשר לשחק בערב אחרי העבודה או הלימודים?</summary>

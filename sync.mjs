@@ -21,8 +21,8 @@ const week = "<h3>כל האימונים בשבוע</h3><dl>" +
 const url = "https://shahar1987.github.io/kvutzot/";
 const venues = {
   shear: ["shear-yashuv", "טניס שולחן בשאר ישוב", "טאו מאמן את קבוצת המתחילים ושחר את קבוצת המתקדמים. שחקנים שכבר התאמנו במועדון אחר מוזמנים להתייעץ עם שחר על בחירת הרמה. בימי ראשון בבוקר מתקיים גם אימון מנצחי פרקינסון."],
-  korazim: ["ramat-korazim", "חוג טניס שולחן ברמת כורזים", "באולם הספורט של בית הספר ברמת כורזים דניאל מאמן ילדים מתחילים אחר הצהריים ובוגרים בערב. גם מי שחוזרים לשחק אחרי הפסקה מוזמנים לתאם אימון. בימי ליגה כדאי לוודא את השעה לפני היציאה."],
-  dafna: ["dafna", "טניס שולחן בדפנה למבוגרים ולסטודנטים", "מחפשים אימון אחרי הלימודים או העבודה? דור מאמן את קבוצת הערב בקיבוץ דפנה. לסטודנטים יש מחיר מסובסד. לבירור התעריף ולתיאום אימון ניסיון חינם פנו לשחר."],
+  korazim: ["ramat-korazim", "חוג טניס שולחן ברמת כורזים", `בימי ${dayText(GROUPS.find(g => g.hall === "korazim"))} דניאל מאמן ילדים מתחילים אחר הצהריים ובוגרים בערב באולם הספורט של בית הספר ברמת כורזים. גם מי שחוזרים לשחק אחרי הפסקה מוזמנים לתאם אימון. בימי ליגה כדאי לוודא את השעה לפני היציאה.`],
+  dafna: ["dafna", "טניס שולחן בדפנה למבוגרים ולסטודנטים", `מחפשים אימון אחרי הלימודים או העבודה? דור מאמן את קבוצת הערב בקיבוץ דפנה בימי ${dayText(GROUPS.find(g => g.hall === "dafna"))}. לסטודנטים יש מחיר מסובסד. לבירור התעריף ולתיאום אימון ניסיון חינם פנו לשחר.`],
 };
 const schoolMap = "https://www.waze.com/he/live-map/directions/%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%A8%D7%9E%D7%AA-%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%91%D7%99%D7%AA-%D7%A1%D7%A4%D7%A8-%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%A8%D7%9E%D7%AA-%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%9C%D7%98?to=place.w.23265609.232983774.102439";
 const localVenues = {
@@ -122,7 +122,9 @@ const put = (name, body) => {
 };
 const articles = clubPages(GROUPS, HALLS, pathFor, mapUrl);
 const link = p => `<a href="${p.file}">${p.title}</a>`;
-put("club", articles.map(link).join(" "));
+const learn = new Set(["first-drills.html","singles-rules.html","first-racket.html"]);
+put("club", articles.filter(a => !learn.has(a.file)).map(link).join(" "));
+put("learn", articles.filter(a => learn.has(a.file)).map(link).join(" "));
 put("week", week);
 put("guides", guideLinks);
 put("quick", hallOrder.map(id => `<a href="${pathFor(id)}">${HALLS[id]}</a>`).join(" "));

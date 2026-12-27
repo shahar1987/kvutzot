@@ -3,12 +3,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-NuV7/ckIULiqkNHSllmyJbMaRgIAhwVhLIQlOoZsd8s='; style-src-attr 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>איך מגישים וסופרים נקודות בטניס שולחן? | מבואות החרמון</title>
 <link rel="canonical" href="https://shahar1987.github.io/kvutzot/singles-rules.html">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="img/logo_club.png">
 <meta name="description" content="משחקים יחידים בפעם הראשונה? כך תדעו מי מגיש ב־9 מול 9, מה קורה בשוויון 10 ואיך מזהים הגשה שצריך לחזור עליה.">
 <meta property="og:description" content="משחקים יחידים בפעם הראשונה? כך תדעו מי מגיש ב־9 מול 9, מה קורה בשוויון 10 ואיך מזהים הגשה שצריך לחזור עליה.">
 <meta property="og:locale" content="he_IL">
@@ -19,6 +19,11 @@
 <meta property="og:image" content="https://shahar1987.github.io/kvutzot/og.jpg">
 <meta property="og:type" content="website">
 <style>
+.venue-photo{margin:18px 0}.venue-photo img{width:100%;border-radius:16px}
+.hub{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;background:#fff;border-radius:18px;margin:16px 0;flex-wrap:wrap}
+.hub p{margin:6px 0}.hub img{width:146px;max-width:100%;image-rendering:pixelated}
+.hub:target{outline:3px solid #64742e}
+@media print{.hub{break-inside:avoid}.hub img{width:115px}body:has(.hub) footer,body:has(.hub) nav{display:none}}
 body{margin:auto;max-width:680px;padding:24px 18px;background:#f3f1e8;color:#262b12;font:18px/1.55 system-ui,Arial,sans-serif}
 header,nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header{justify-content:space-between;border-bottom:2px solid #cfd8ab;padding-bottom:12px}
@@ -40,7 +45,7 @@ main>h2{margin-top:28px}
 </style>
 </head>
 <body class="club">
-<header><a href="./">לכל הקבוצות בגליל העליון</a><img width="74" src="img/logo_club.png" alt="סמל המועדון"></header>
+<header><a href="./">מועדון מבואות החרמון · כל הקבוצות</a><img width="74" src="img/logo_club.png" alt="סמל המועדון"></header>
 <main>
 <p>מועדון טניס שולחן מבואות החרמון ע״ש רוני גלבוע</p>
 
@@ -55,13 +60,13 @@ main>h2{margin-top:28px}
       <p>מחליפים מגיש אחרי כל שתי נקודות, גם אם אותו שחקן זכה בשתיהן. לדוגמה, אם נועה הגישה ראשונה במערכה, בשוויון 9 כבר שוחקו 18 נקודות. כעת התור של היריב להגיש פעמיים.</p>
       <p>בשוויון 10 עוברים להגשה אחת לכל שחקן. נועה תגיש בנקודה הבאה והיריב בזו שאחריה. מנצחים במערכה כשמגיעים ל־11 נקודות לפחות ובהפרש של שתיים. לכן 11 מול 10 עדיין לא מספיק, ואילו 12 מול 10 מסיים את המערכה.</p>
 <nav aria-label="תיאום עם שחר">
-<a class="cta" href="https://wa.me/972504999149?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%97%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20%D7%91%D7%98%D7%A0%D7%99%D7%A1%20%D7%A9%D7%95%D7%9C%D7%97%D7%9F">לתיאום אימון ניסיון חינם בוואטסאפ</a>
+<a class="cta" href="https://wa.me/972504999149?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%97%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20%D7%91%D7%98%D7%A0%D7%99%D7%A1%20%D7%A9%D7%95%D7%9C%D7%97%D7%9F" target="_blank" rel="noopener noreferrer">לתיאום אימון ניסיון חינם בוואטסאפ</a>
 <a href="tel:+972504999149">שחר · <bdi dir="ltr">050-4999149</bdi></a>
 </nav>
 
 
 <nav class="links" aria-label="מידע נוסף"><a href="ramat-korazim.html">חוג טניס שולחן ברמת כורזים</a> <a href="dafna.html">טניס שולחן בדפנה למבוגרים ולסטודנטים</a> <a href="teams.html">קבוצות הליגה והישגי מבואות החרמון</a> <a href="first-drills.html">שלושה תרגילי טניס שולחן לילדים מתחילים</a></nav>
 </main>
-<footer><nav class="links" aria-label="המועדון ברשת"><a href="https://www.instagram.com/ttcmhr/">אינסטגרם</a><a href="https://www.facebook.com/TTCMH/">פייסבוק</a><a href="./">לוח הקבוצות</a></nav></footer>
+<footer><nav class="links" aria-label="המועדון ברשת"><a href="https://www.instagram.com/ttcmhr/" target="_blank" rel="noopener noreferrer">אינסטגרם</a><a href="https://www.facebook.com/TTCMH/" target="_blank" rel="noopener noreferrer">פייסבוק</a><a href="links.html">קישורי המועדון</a><a href="./">לוח הקבוצות</a></nav></footer>
 </body>
 </html>

@@ -155,18 +155,28 @@ const snippets = {
   "ping-pong-kids.html": "משווים חוגי ספורט לילדים בגליל העליון? בדקו איפה ומתי מתקיימים אימוני פינג פונג בשאר ישוב וברמת כורזים, כמה עולה החוג ואיך מתאמים אימון ניסיון חינם.",
 };
 const venueInfo = {
-  shear: `<p><a href="${mapUrl}">ניווט לאולם דורית בשאר ישוב במפות Google</a></p>`,
+  shear: `<h2>איזו קבוצה מתאימה לי באולם דורית?</h2>
+<p>לילדים שזאת ההתנסות הראשונה שלהם מומלץ להתחיל אצל טאו. אם כבר התאמנתם בקבוצה, ספרו לשחר כמה זמן שיחקתם ובאילו תחרויות השתתפתם, כדי לבדוק התאמה לאימון המתקדמים. אפשר לקרוא גם על <a href="teams.html">המסלול התחרותי וקבוצות הליגה</a>.</p>
+<p>למפגש של יום ראשון בבוקר יש מסגרת נפרדת. ב<a href="parkinson.html">עמוד מנצחי פרקינסון</a> תמצאו את פרטי המפגש ומה כדאי לברר מראש.</p>
+<p><a href="${mapUrl}">ניווט לאולם דורית בשאר ישוב במפות Google</a></p>`,
   korazim: `<h2>לאיזה אימון להגיע ברמת כורזים?</h2>
 <p>ילדים שמגלים את המשחק לראשונה יכולים להתנסות בקבוצת המתחילים. למבוגרים שמכירים פינג פונג מהבית ורוצים לחזור לשחק בקבוצה יש אימון ערב באותו אולם. הורים שרוצים להתאמן בעצמם יכולים להשוות את שעות שתי הקבוצות ולבדוק אם אימון הערב מתאים להם.</p>
 <figure class="venue-photo"><img loading="lazy" src="img/g_korazim_hall.webp" alt="שולחנות המשחק באולם הספורט של בית הספר ברמת כורזים"><figcaption>אולם האימונים ברמת כורזים</figcaption></figure>
 <h2>מה כדאי לברר לפני שקונים מחבט?</h2>
-<p>שאלו אם אפשר להתנסות במחבט באימון הראשון. אחרי שתנסו להחזיר כדור קצר וארוך, בקשו מדניאל לעזור לכם לבחור מחבט שנוח להחזיק ושמאפשר לשלוט בעוצמת החבטה.</p>`,
+<p>שאלו אם אפשר להתנסות במחבט באימון הראשון. אחרי שתנסו להחזיר כדור קצר וארוך, בקשו מדניאל לעזור לכם <a href="first-racket.html">לבחור מחבט ראשון</a> שנוח להחזיק ושמאפשר לשלוט בעוצמת החבטה.</p>
+<h2>מה עושים אחרי קבוצת המתחילים?</h2>
+<p>אם הילדים כבר משחקים ברצף, התייעצו עם דניאל על המשך האימונים. קבוצת המתקדמים עם שחר מתאמנת <a href="shear-yashuv.html">באולם דורית בשאר ישוב</a>. לקראת חופשות אפשר לברר בנפרד על <a href="camps.html">מחנות האימונים של המועדון</a>.</p>
+<h2>הטורניר של רוני ברמת כורזים</h2>
+<p>באוגוסט 2022 ארגנו המועדון ו<a href="roni-gilboa.html">רוני גלבוע ז״ל</a> ברמת כורזים טורניר למתמודדים עם פרקינסון. כיום <a href="parkinson.html">קבוצת מנצחי פרקינסון</a> נפגשת בשאר ישוב.</p>`,
   dafna: `<h2>אימון פינג פונג אחרי הלימודים בקיבוץ דפנה</h2>
 <p>מגיעים מקריית שמונה או מתל חי? האימון מתקיים בקיבוץ דפנה. בדקו איך חוזרים הביתה בסיום האימון. אם שעת הסיום מאוחרת לכם, אפשר להשוות עם <a href="ramat-korazim.html">קבוצת הערב ברמת כורזים</a>.</p>
 <h2>איך מבררים את המחיר לסטודנטים?</h2>
 <p>ציינו בפנייה שאתם סטודנטים ובקשו את המחיר לאחר הסבסוד, את תנאי הזכאות ואת פרטי ההרשמה במתנ״ס.</p>
 <h2>אפשר להצטרף גם בלי להיות סטודנט?</h2>
-<p>כן. דור מאמן בדפנה מבוגרים וסטודנטים באותה קבוצה. אם אתם חוזרים לשחק אחרי הפסקה, ספרו לשחר מתי שיחקתם לאחרונה כדי לתאם אימון ניסיון.</p>`,
+<p>כן. דור מאמן בדפנה מבוגרים וסטודנטים באותה קבוצה. אם אתם חוזרים לשחק אחרי הפסקה, ספרו לשחר מתי שיחקתם לאחרונה כדי לתאם אימון ניסיון.</p>
+<h2>איך בוחרים בין אימון ערב למשחק תחרותי?</h2>
+<p>אם המטרה היא לחזור לשחק אחרי הלימודים או העבודה, התחילו באימון עם דור בדפנה. אם שיחקתם בעבר בליגה, ציינו זאת בפנייה ושאלו על <a href="teams.html">קבוצות הליגה של המועדון</a>. אפשר גם <a href="coaches.html">להכיר את המאמנים לפי קבוצה ואולם</a>.</p>
+<p>האימונים בדפנה הם חלק מ<a href="club.html">מועדון מבואות החרמון שפועל מאז 2017</a>.</p>`,
 };
 const pages = Object.entries(HALLS).map(([id,name]) => {
   const [,title,intro] = venues[id];
@@ -187,6 +197,18 @@ const hubCards = [
   ["shear-yashuv","שאר ישוב","מתחילים, מתקדמים ומנצחי פרקינסון","ללוח הקבוצות"],
   ["review","איך היה באימון?","נשמח לשמוע על החוויה שלכם.","לכתיבת ביקורת בגוגל"]
 ];
+const directory = [
+  ["בחירת קבוצה וצוות האימון",["ping-pong-kids","table-tennis-adults","coaches","parkinson","teams","camps"]],
+  ["מדריכים לשחקנים",["first-drills","singles-rules","first-racket"]],
+  ["המועדון וההנצחה",["club","roni-gilboa"]]
+].map(([heading, ids]) => {
+  const items = ids.map(id => {
+    const page = pages.find(p => p.file === id + ".html");
+    assert(page, "Unknown directory page " + id);
+    return `<li><a href="${page.file}">${page.title}</a></li>`;
+  });
+  return `<section><h2>${heading}</h2><ul>${items.join("")}</ul></section>`;
+}).join("");
 pages.push({
   file:"links.html", title:"קישורי המועדון",
   intro:"בחרו אולם לתיאום אימון ניסיון חינם. לשיתוף, סרקו את הקוד שליד כל קישור. כל הקודים נפתחים באתר המועדון.",
@@ -194,7 +216,7 @@ pages.push({
   body:hubCards.map(([id,heading,info,label]) => {
     const href = id === "review" ? "https://search.google.com/local/writereview?placeid=ChIJ9_WWzLG9HhURE28IdGMqt-0" : id + ".html";
     return `<section class="hub" id="${id}"><div><h2>${heading}</h2><p>${info}</p><a href="${href}">${label}</a></div><img width="146" src="img/qr-${id}.svg" alt="קוד לשיתוף · ${heading}"></section>`;
-  }).join("") + "<p>קישורים לשירותים חיצוניים נפתחים בלשונית נפרדת או באפליקציה המתאימה.</p>"
+  }).join("") + "<p>קישורים לשירותים חיצוניים נפתחים בלשונית נפרדת או באפליקציה המתאימה.</p>" + directory
 });
 for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="",memorial,local} of pages) {
   const description = snippets[file] ?? (body ? intro : title + " במועדון מבואות החרמון. " + (compare ? "השוו שעות, מחירים ומאמנים ובחרו קבוצה לאימון ניסיון חינם." : "ימי אימון, שעות ומחירים. תאמו אימון ניסיון חינם עם שחר."));
@@ -312,8 +334,22 @@ ${advice}
 </html>
 `, url));
 }
+// Only record verified dates of substantive edits, never the build time.
+const modified = new Map([
+  ["ramat-korazim.html","2026-12-28"], ["dafna.html","2026-12-28"],
+  ["shear-yashuv.html","2026-12-28"], ["links.html","2026-12-28"]
+]);
+const paths = ["", ...pages.map(p => p.file)];
+assert.equal(new Set(paths).size, paths.length);
+for (const path of paths.slice(1)) {
+  assert(html.includes(`href="${path}"`), "Missing home link to " + path);
+  const page = readFileSync(new URL(path, import.meta.url), "utf8");
+  assert(page.includes(`rel="canonical" href="${url}${path}"`), "Wrong canonical for " + path);
+  assert(!/<meta[^>]+noindex/i.test(page), "Excluded from indexing: " + path);
+}
 writeFileSync(new URL("sitemap.xml", import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...pages.map(p => p.file)].map(path => "  <url><loc>" + url + path + "</loc></url>").join("\n")}
+${paths.map(path => "  <url><loc>" + url + path + "</loc>" +
+  (modified.has(path) ? "<lastmod>" + modified.get(path) + "</lastmod>" : "") + "</url>").join("\n")}
 </urlset>
 `);

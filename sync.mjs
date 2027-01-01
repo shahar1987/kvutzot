@@ -78,7 +78,7 @@ const guides = {
 <h2>איך בוחרים קבוצה לאימון הראשון?</h2>
 <p>אם הילד או הילדה שיחקו רק בהפסקות בבית הספר, ספרו לשחר מה הם כבר יודעים לעשות. למשל, האם הם מצליחים להחזיר כמה כדורים ברצף? כך קל יותר להסביר למאמן מה הם כבר מכירים ומה ירצו ללמוד.</p>
 <h2>מה כדאי לבדוק לפני שנרשמים?</h2>
-<p>לפני שקונים מחבט, בררו עם המאמן איזה ציוד להביא לאימון הניסיון. בסוף האימון שאלו את הילדים מה הם נהנו לתרגל ואם ירצו לחזור. כדאי גם לבדוק שזמן האיסוף מתאים לשגרת המשפחה.</p>
+<p>בררו עם המאמן איזה ציוד להביא לאימון הניסיון. אם מתלבטים מה לקנות, ראו <a href="first-racket.html">איך בוחרים מחבט ראשון לילדים</a>. בסוף האימון שאלו את הילדים מה הם נהנו לתרגל ואם ירצו לחזור. כדאי גם לבדוק שזמן האיסוף מתאים לשגרת המשפחה.</p>
 <p>כבר התאמנתם במסגרת קבועה? אפשר לברר עם שחר אם מתאימה לכם <a href="${pathFor("shear")}">קבוצת המתקדמים בשאר ישוב</a>.</p>`,
     request: "אימון ניסיון לילדים",
   },
@@ -191,12 +191,14 @@ for (const [who,guide] of Object.entries(guides)) {
   pages.push({ ...guide, groups: GROUPS.filter(g => g.who === who), compare: true });
 }
 pages.push(...articles);
-const hubCards = [
-  ["ramat-korazim","רמת כורזים","ילדים מתחילים ובוגרים עם דניאל","לשעות ולתיאום אימון"],
-  ["dafna","דפנה","מבוגרים וסטודנטים עם דור","לשעות ולתיאום אימון"],
-  ["shear-yashuv","שאר ישוב","מתחילים, מתקדמים ומנצחי פרקינסון","ללוח הקבוצות"],
-  ["review","איך היה באימון?","נשמח לשמוע על החוויה שלכם.","לכתיבת ביקורת בגוגל"]
-];
+const hubCards = hallOrder.map(hall => {
+  const schedule = GROUPS.filter(g => g.hall === hall).map(g => {
+    const group = g.who === "kids" ? "ילדים מתחילים" : g.name;
+    return `<p>${group} עם ${g.coach}<br>${dayText(g)} · <bdi dir="ltr">${g.hours}</bdi></p>`;
+  }).join("");
+  return [venues[hall][0], HALLS[hall], schedule, "לתיאום אימון ב" + HALLS[hall]];
+});
+hubCards.push(["review","איך היה באימון?","<p>נשמח לשמוע על החוויה שלכם.</p>","לכתיבת ביקורת בגוגל"]);
 const directory = [
   ["בחירת קבוצה וצוות האימון",["ping-pong-kids","table-tennis-adults","coaches","parkinson","teams","camps"]],
   ["מדריכים לשחקנים",["first-drills","singles-rules","first-racket"]],
@@ -210,12 +212,12 @@ const directory = [
   return `<section><h2>${heading}</h2><ul>${items.join("")}</ul></section>`;
 }).join("");
 pages.push({
-  file:"links.html", title:"קישורי המועדון",
-  intro:"בחרו אולם לתיאום אימון ניסיון חינם. לשיתוף, סרקו את הקוד שליד כל קישור. כל הקודים נפתחים באתר המועדון.",
+  file:"links.html", title:"אימוני טניס שולחן לפי אולם · שעות וקישורים לשיתוף",
+  intro:"בחרו קבוצה ברמת כורזים, בדפנה או בשאר ישוב ותאמו אימון ניסיון חינם. לשיתוף פרטי האולם סרקו את קוד ה־QR שליד שמו.",
   request:"אימון ניסיון בטניס שולחן",
   body:hubCards.map(([id,heading,info,label]) => {
     const href = id === "review" ? "https://search.google.com/local/writereview?placeid=ChIJ9_WWzLG9HhURE28IdGMqt-0" : id + ".html";
-    return `<section class="hub" id="${id}"><div><h2>${heading}</h2><p>${info}</p><a href="${href}">${label}</a></div><img width="146" src="img/qr-${id}.svg" alt="קוד לשיתוף · ${heading}"></section>`;
+    return `<section class="hub" id="${id}"><div><h2>${heading}</h2>${info}<a href="${href}">${label}</a></div><img width="146" src="img/qr-${id}.svg" alt="קוד לשיתוף · ${heading}"></section>`;
   }).join("") + "<p>קישורים לשירותים חיצוניים נפתחים בלשונית נפרדת או באפליקציה המתאימה.</p>" + directory
 });
 for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="",memorial,local} of pages) {
@@ -327,7 +329,7 @@ ${memorial ? "" : local ? `<section class="arrival">
 </nav>
 ${body ? "" : "<p>לפני ההגעה יש לתאם עם שחר. ההרשמה והתשלום דרך המתנ״ס.</p>"}`}
 ${advice}
-<nav class="links" aria-label="מידע נוסף">${related.map(p => `<a href="${p.file}">${p.title}</a>`).join(" ")}</nav>
+${related.length ? `<nav class="links" aria-label="מידע נוסף">${related.map(p => `<a href="${p.file}">${p.title}</a>`).join(" ")}</nav>` : ""}
 </main>
 <footer><nav class="links" aria-label="המועדון ברשת"><a href="https://www.instagram.com/ttcmhr/">אינסטגרם</a><a href="https://www.facebook.com/TTCMH/">פייסבוק</a><a href="links.html">קישורי המועדון</a><a href="./">לוח הקבוצות</a></nav></footer>
 </body>
@@ -337,7 +339,8 @@ ${advice}
 // Only record verified dates of substantive edits, never the build time.
 const modified = new Map([
   ["ramat-korazim.html","2026-12-28"], ["dafna.html","2026-12-28"],
-  ["shear-yashuv.html","2026-12-28"], ["links.html","2026-12-28"]
+  ["shear-yashuv.html","2026-12-28"], ["links.html","2027-01-01"],
+  ["first-racket.html","2027-01-01"], ["ping-pong-kids.html","2027-01-01"]
 ]);
 const paths = ["", ...pages.map(p => p.file)];
 assert.equal(new Set(paths).size, paths.length);

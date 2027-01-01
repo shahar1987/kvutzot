@@ -4,6 +4,7 @@ import { clubPages } from "./club.mjs";
 // from the GROUPS array in its <script>. Run after every change to GROUPS: node sync.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert";
+import { createHash } from "node:crypto";
 
 const file = new URL("index.html", import.meta.url);
 let html = readFileSync(file, "utf8");
@@ -106,7 +107,7 @@ const ld = {
   url, telephone: "+" + PHONE, image: url + "og.jpg", logo: url + "img/logo_club.png",
   sport: "טניס שולחן", areaServed: "הגליל העליון",
   address: { "@type": "PostalAddress", addressRegion: "הגליל העליון", addressCountry: "IL" },
-  location: Object.entries(HALLS).map(([id,name]) => ({ "@type": "Place", name, url: url + pathFor(id), ...(id === "shear" && { name: "אולם דורית, שאר ישוב", hasMap: mapUrl }) })),
+  location: Object.entries(HALLS).map(([id,name]) => ({ "@type": "Place", "@id": url + pathFor(id) + "#venue", name: localVenues[id]?.name ?? name, url: url + pathFor(id), ...(id === "shear" && { name: "אולם דורית, שאר ישוב", hasMap: mapUrl }), ...(id === "korazim" && {hasMap: schoolMap}) })),
   makesOffer: GROUPS.map((g) => ({
     "@type": "Offer",
     name: `${g.name}, ${HALLS[g.hall]}`,
@@ -220,10 +221,37 @@ pages.push({
     return `<section class="hub" id="${id}"><div><h2>${heading}</h2>${info}<a href="${href}">${label}</a></div><img width="146" src="img/qr-${id}.svg" alt="קוד לשיתוף · ${heading}"></section>`;
   }).join("") + "<p>קישורים לשירותים חיצוניים נפתחים בלשונית נפרדת או באפליקציה המתאימה.</p>" + directory
 });
+// Keep opt-in behavior in one source: the already-reviewed homepage consent block.
+const consentScript = html.match(/\/\/ Analytics is optional[\s\S]*?(?=addEventListener\("resize", placeThumb\);)/)?.[0];
+const consentPanel = html.match(/<section class="ckbar" id="privacy-panel"[\s\S]*?<\/section>/)?.[0];
+assert(consentScript && consentPanel, "Homepage consent implementation missing");
+function venueAnalytics(canonical, title, venue) {
+  return consentScript
+    .slice(0, consentScript.indexOf('addEventListener("click",(e)=>{'))
+    .replace('const CANONICAL_PAGE = "' + url + '";', 'const CANONICAL_PAGE = ' + JSON.stringify(canonical) + ';')
+    .replaceAll('page_title:"טניס שולחן במבואות החרמון"', 'page_title:' + JSON.stringify(title))
+    + `addEventListener("click",(e)=>{
+      if(consent!=="yes" || !analyticsStarted) return;
+      const a=e.target?.closest?.("a[data-contact-kind]");
+      if(!a) return;
+      const k=a.dataset.contactKind;
+      if(k==="directions") { gtag("event","click_directions_${venue}",{send_to:GA_ID}); return; }
+      if(k!=="phone" && k!=="whatsapp") return;
+      const event="click_"+k;
+      // Location count is a subset of generic CTA count. Never send href, text or phone.
+      gtag("event",event,{send_to:GA_ID});
+      gtag("event",event+"_${venue}",{send_to:GA_ID});
+    });`;
+}
 for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="",memorial,local} of pages) {
   const description = snippets[file] ?? (body ? intro : title + " במועדון מבואות החרמון. " + (compare ? "השוו שעות, מחירים ומאמנים ובחרו קבוצה לאימון ניסיון חינם." : "ימי אימון, שעות ומחירים. תאמו אימון ניסיון חינם עם שחר."));
   const label = file === "camps.html" ? "לבירור על המחנה בוואטסאפ" : "לתיאום אימון ניסיון חינם בוואטסאפ";
   const canonical = url + file;
+  const venue = local === localVenues.korazim ? "korazim" : local === localVenues.dafna ? "dafna" : null;
+  const analytics = venue ? venueAnalytics(canonical, title, venue) : "";
+  const scriptHash = analytics ? "'sha256-" + createHash("sha256").update(analytics).digest("base64") + "'" : "";
+  const analyticsPolicy = analytics ? `script-src ${scriptHash} https://www.googletagmanager.com; script-src-attr 'none'; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; ` : "";
+  const analyticsImage = analytics ? " https://www.googletagmanager.com https://*.google-analytics.com" : "";
   const message = encodeURIComponent(request ? "שלום שחר, אשמח " + (file === "camps.html" ? "לקבל " : "לתאם ") + request : "שלום שחר, אשמח לפרטים על " + title);
   const related = pages.filter(p => p.file !== file && (links.includes(p.file) || p.links?.includes(file) || p.groups?.some(g => groups.includes(g))));
   const crumbs = {
@@ -232,12 +260,12 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
       ({ "@type":"ListItem", position:i+1, name, item })),
   };
   if (local) {
-    const place = { "@type": "Place", name: local.name, url: canonical };
+    const place = { "@type": "Place", "@id": canonical + "#venue", name: local.name, url: canonical, ...(venue==="korazim" && {hasMap:schoolMap}) };
     // Describe the training service without claiming a separate business address.
     crumbs.isPartOf = {
       "@type":"WebPage", "@id":canonical, name:title, description,
       mainEntity: {
-        "@type":"Service", name:title, serviceType:"אימוני טניס שולחן",
+        "@type":"Service", "@id":canonical + "#service", name:title, serviceType:"אימוני טניס שולחן",
         provider:{"@type":"SportsClub","@id":ld["@id"],name:ld.name,url,telephone:ld.telephone},
         availableChannel:{"@type":"ServiceChannel",serviceLocation:place,serviceUrl:canonical},
         offers:groups.map(g => ld.makesOffer[GROUPS.indexOf(g)]),
@@ -248,7 +276,7 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
     if (!local) return "";
     const audience = g.who === "kids" ? "ילדים מתחילים" : g.name;
     const text = `שלום שחר, אשמח לתאם אימון ניסיון חינם לקבוצת ${audience} ב${HALLS[g.hall]} עם ${g.coach}. אפשר לקבל גם את מיקום הכניסה לאולם?`;
-    return `<a class="cta trial" href="https://wa.me/${PHONE}?text=${encodeURIComponent(text)}">אימון ניסיון חינם · ${audience}</a>`;
+    return `<a class="cta trial" data-contact-kind="whatsapp" href="https://wa.me/${PHONE}?text=${encodeURIComponent(text)}">אימון ניסיון חינם · ${audience}</a>`;
   };
   const cards = groups.map(g => `
     <article>
@@ -262,7 +290,7 @@ for (const {file,title,intro,groups=[],request,advice="",compare,links=[],body="
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'none'; style-src-attr 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'${analyticsImage}; ${analyticsPolicy}style-src 'none'; style-src-attr 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}${local === localVenues.korazim ? " לילדים ולבוגרים" : ""} | מבואות החרמון</title>
@@ -303,13 +331,14 @@ main>h2{margin-top:28px}
 .memory .lead{font-size:20px;border-inline-start:3px solid #a8bb43;padding-inline-start:16px}${local ? `\n.trial{display:inline-block;margin-top:14px;font-size:16px}
 .arrival{border-block:1px solid #cfd8ab;padding:18px 0}
 .arrival p{margin:8px 0}
+.ckbar{background:white;padding:12px;border:1px solid #cfd8ab;border-radius:12px;margin-bottom:16px}.ckbar[hidden]{display:none}.ckbar button,#privacy-settings{font:inherit;margin:4px;padding:6px 10px}
 .arrival nav{margin:10px 0 0}
 .arrival a{font-weight:600}
 article .cta:hover{background:#536029}` : ""}
 </style>
 </head>
 <body class="${memorial ? "memory" : "club"}">
-<header><a href="./">מועדון מבואות החרמון · כל הקבוצות</a><img width="74" src="img/logo_club.png" alt="סמל המועדון"></header>
+${analytics ? consentPanel + "\n" : ""}<header><a href="./">מועדון מבואות החרמון · כל הקבוצות</a><img width="74" src="img/logo_club.png" alt="סמל המועדון"></header>
 <main>
 <p>מועדון טניס שולחן מבואות החרמון ע״ש רוני גלבוע</p>
 ${memorial ? '<img class="mark" src="img/logo_one.png" alt="כוחו של האחד">' : ""}
@@ -320,8 +349,8 @@ ${body}
 ${memorial ? "" : local ? `<section class="arrival">
 <h2>איך מגיעים? ${local.name}</h2>
 <p>${local.directions}</p>
-<nav aria-label="הגעה ותיאום"><a href="${local.map}">${local.mapText}</a>
-<a href="tel:+${PHONE}">שחר · <bdi dir="ltr">050-4999149</bdi></a></nav>
+<nav aria-label="הגעה ותיאום"><a data-contact-kind="directions" href="${local.map}">${local.mapText}</a>
+<a data-contact-kind="phone" href="tel:+${PHONE}">שחר · <bdi dir="ltr">050-4999149</bdi></a></nav>
 <p>לתיאום אימון ניסיון לחצו על הקבוצה הרצויה ושלחו את ההודעה בוואטסאפ. ההרשמה והתשלום דרך המתנ״ס.</p>
 </section>` : `<nav aria-label="תיאום עם שחר">
 <a class="cta" href="https://wa.me/${PHONE}?text=${message}">${label}</a>
@@ -331,8 +360,8 @@ ${body ? "" : "<p>לפני ההגעה יש לתאם עם שחר. ההרשמה ו
 ${advice}
 ${related.length ? `<nav class="links" aria-label="מידע נוסף">${related.map(p => `<a href="${p.file}">${p.title}</a>`).join(" ")}</nav>` : ""}
 </main>
-<footer><nav class="links" aria-label="המועדון ברשת"><a href="https://www.instagram.com/ttcmhr/">אינסטגרם</a><a href="https://www.facebook.com/TTCMH/">פייסבוק</a><a href="links.html">קישורי המועדון</a><a href="./">לוח הקבוצות</a></nav></footer>
-</body>
+<footer>${analytics ? '<button type="button" id="privacy-settings" aria-controls="privacy-panel">הגדרות פרטיות</button>' : ""}<nav class="links" aria-label="המועדון ברשת"><a href="https://www.instagram.com/ttcmhr/">אינסטגרם</a><a href="https://www.facebook.com/TTCMH/">פייסבוק</a><a href="links.html">קישורי המועדון</a><a href="./">לוח הקבוצות</a></nav></footer>
+${analytics ? "<script>" + analytics + "</script>\n" : ""}</body>
 </html>
 `, url));
 }
